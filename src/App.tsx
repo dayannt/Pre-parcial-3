@@ -1,45 +1,27 @@
-import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom';
-import { useContext } from 'react';
-import { ListaPokemon } from './views/ListaPokemon';
-import { DetallePokemon } from './views/DetallePokemon';
-import { Analisis } from './views/Analisis';
-import { AppContext } from './context/AppContext';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Navbar } from './components/Navbar';
+import { HomeView } from './views/HomeView';
+import { FeaturedView } from './views/FeaturedView';
+import { SummaryView } from './views/SummaryView';
 
 function App() {
-	// Consumimos el contexto directamente usando useContext
-	const contexto = useContext(AppContext);
-	const listaAnalisis = contexto ? contexto.listaAnalisis : [];
+  return (
+    <Router>
+      <div className="app-container">
+        {/* La barra de navegación es compartida por todas las rutas */}
+        <Navbar />
 
-	return (
-		<Router>
-			<div className="app-container">
-				{/* Barra de navegación principal */}
-				<header className="navbar">
-					<h1>PokéLab</h1>
-					<nav className="nav-links">
-						<NavLink to="/" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-							Inicio
-						</NavLink>
-						<NavLink to="/analysis" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-							Análisis ({listaAnalisis.length})
-						</NavLink>
-					</nav>
-				</header>
-
-				{/* Contenedor principal de rutas */}
-				<main style={{ marginTop: '2rem' }}>
-					<Routes>
-						{/* Ruta: Listado de Pokémon */}
-						<Route path="/" element={<ListaPokemon />} />
-						{/* Ruta: Detalle del Pokémon seleccionado */}
-						<Route path="/pokemon/:name" element={<DetallePokemon />} />
-						{/* Ruta: Lista de análisis seleccionada */}
-						<Route path="/analysis" element={<Analisis />} />
-					</Routes>
-				</main>
-			</div>
-		</Router>
-	);
+        {/* Contenedor principal donde se renderizan las vistas */}
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<HomeView />} />
+            <Route path="/featured" element={<FeaturedView />} />
+            <Route path="/summary" element={<SummaryView />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
+  );
 }
 
 export default App;
